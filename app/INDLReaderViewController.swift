@@ -111,12 +111,6 @@ class INDLReaderViewController: WrapperViewController,
                 return
             }
             do {
-                if self.pin == nil || self.pin!.isEmpty {
-                    self.publishLog("暗証番号を入力してください")
-                    session.invalidate(
-                        errorMessage: "\(msgErrorHeader)暗証番号が入力されていません")
-                    return
-                }
                 let reader = try JeidReader(tag)
                 self.clearPublishedLog()
                 session.alertMessage = "読み取り開始..."
@@ -134,6 +128,12 @@ class INDLReaderViewController: WrapperViewController,
                 let pinSetting = try ap.readPinSetting()
                 self.publishLog("## 暗証番号(PIN)設定")
                 self.publishLog(pinSetting.description)
+                if self.pin == nil || self.pin!.isEmpty {
+                    self.publishLog("暗証番号を入力してください")
+                    session.alertMessage = "暗証番号(PIN)設定を読み取りました"
+                    session.invalidate()
+                    return
+                }
                 if !pinSetting.isPinSet {
                     self.publishLog(
                         "暗証番号設定がfalseのため、デフォルトPINの「****」を暗証番号として使用します\n"

@@ -144,8 +144,8 @@ class DLReaderViewController: WrapperViewController, NFCTagReaderSessionDelegate
                 self.publishLog(pinSetting.description)
                 if self.pin1 == nil || self.pin1!.isEmpty {
                     self.publishLog("暗証番号1を入力してください")
-                    session.invalidate(
-                        errorMessage: "\(msgErrorHeader)暗証番号1が入力されていません")
+                    session.alertMessage = "共通データ要素を読み取りました"
+                    session.invalidate()
                     return
                 }
                 do {

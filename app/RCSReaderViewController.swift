@@ -149,8 +149,8 @@ class RCSReaderViewController: WrapperViewController, NFCTagReaderSessionDelegat
 
                 if self.number == nil || self.number!.isEmpty {
                     self.publishLog("在留カード番号または特別永住者証明書番号を入力してください")
-                    session.invalidate(
-                        errorMessage: "\(msgErrorHeader)在留カード等の番号が入力されていません")
+                    session.alertMessage = "共通データ要素とカード種別を読み取りました"
+                    session.invalidate()
                     return
                 }
                 do {
